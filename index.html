@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Carros Esportivos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
+
+   
+    <main class="w-full max-w-2xl bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+        
+       
+        <header class="bg-slate-900 text-white p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <h1 class="text-lg sm:text-xl font-bold tracking-tight flex items-center gap-2">
+                    <span></span> Quiz: Carros Esportivos
+                </h1>
+                <span id="question-counter" class="text-xs sm:text-sm font-semibold bg-slate-800 px-3 py-1 rounded-full border border-slate-700 shrink-0">
+                    Questão 1 de 40
+                </span>
+            </div>
+            
+            <div class="w-full bg-slate-700 rounded-full h-2.5 overflow-hidden">
+                <div id="progress-bar" class="bg-red-600 h-2.5 rounded-full transition-all duration-300" style="width: 2.5%"></div>
+            </div>
+        </header>
+
+        
+        <section id="quiz-container" class="p-6 sm:p-8">
+            
+            
+            <div id="image-wrapper" class="mb-6 w-full h-56 sm:h-72 rounded-xl overflow-hidden border border-gray-200 bg-slate-900 flex flex-col items-center justify-center relative shadow-inner">
+                <div id="image-loader" class="absolute inset-0 flex items-center justify-center bg-slate-900 text-slate-300 text-sm font-medium">
+                    Carregando foto do veículo...
+                </div>
+                <img 
+                    id="question-image" 
+                    src="" 
+                    alt="Foto do carro esportivo da questão" 
+                    class="w-full h-full object-cover opacity-0 transition-opacity duration-300"
+                >
+               
+                <span id="image-tag" class="absolute bottom-2 right-2 bg-black/75 text-white text-xs font-medium px-3 py-1 rounded-md backdrop-blur-sm border border-white/10">
+                    Imagem • Questão 1 de 40
+                </span>
+            </div>
+
+           
+            <h2 id="question-text" class="text-lg sm:text-xl font-bold text-gray-900 mb-6 leading-snug">
+                Carregando pergunta...
+            </h2>
+
+         
+            <div id="options-container" class="space-y-3">
+               
+            </div>
+
+            
+            <div id="feedback-box" class="hidden mt-6 p-4 rounded-xl text-sm sm:text-base font-medium border transition-all">
+                <p id="feedback-text"></p>
+            </div>
+
+           
+            <div class="mt-6 flex justify-end">
+                <button 
+                    id="next-btn" 
+                    onclick="nextQuestion()" 
+                    disabled
+                    class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-white bg-gray-300 cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-2"
+                >
+                    <span>Próxima Questão</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+      
+        <section id="end-screen" class="hidden p-8 text-center">
+            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl">
+                🏆
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Parabéns! Você completou o Quiz!</h2>
+            <p class="text-gray-600 mb-6">Você respondeu e acertou todas as 40 questões sobre carros esportivos.</p>
+            
+            <div class="bg-gray-50 rounded-xl p-4 mb-6 border border-gray-200 max-w-sm mx-auto">
+                <p class="text-sm text-gray-500">Total de tentativas erradas antes de acertar:</p>
+                <p id="total-mistakes" class="text-2xl font-bold text-slate-800 mt-1">0 erros</p>
+            </div>
+
+            <button 
+                onclick="restartQuiz()" 
+                class="px-8 py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl shadow-md transition-colors"
+            >
+                Jogar Novamente
+            </button>
+        </section>
+
+    </main>
+
+   
+    <footer class="mt-6 text-center text-xs text-gray-600 leading-relaxed">
+        <p class="font-semibold">Gustavo Barreto2026 - Todos os direitos reservados</p>
+        <p>Trabalho academico sem fins lucrativos.</p>
+    </footer>
+
+    <script>
+       
+        const questions = [
+            {
+                question: "1. Qual montadora italiana tem um cavalo empinado no logotipo e é mundialmente famosa por sua cor vermelha tradicional (Rosso Corsa)?",
+                options: ["Lamborghini", "Ferrari", "Maserati", "Pagani"],
+                answer: 1,
+                legenda: "Ferrari 488 GTB (Rosso Corsa)",
+                wikiTitle: "Ferrari_488",
+                buscaExtra: "Ferrari 488 GTB car"
+            },
+            {
+                question: "2. Qual montadora italiana fundada por Ferruccio Lamborghini possui um touro dourado em seu escudo?",
+                options: ["Alfa Romeo", "Ferrari", "Lamborghini", "Fiat"],
+                answer: 2,
+                legenda: "Lamborghini Aventador",
+                wikiTitle: "Lamborghini_Aventador",
+                buscaExtra: "Lamborghini Aventador"
+            },
+            {
+                question: "3. O icônico modelo '911', famoso pelo motor boxer instalado na traseira, pertence a qual marca alemã?",
+                options: ["BMW", "Mercedes-Benz", "Audi", "Porsche"],
+                answer: 3,
+                legenda: "Porsche 911 GT3",
+                wikiTitle: "Porsche_911_GT3",
+                buscaExtra: "Porsche 911 GT3"
+            },
+            {
+                question: "4. Qual esportivo americano inaugurador da categoria 'Pony Car' traz um cavalo galopando em sua grade dianteira?",
+                options: ["Chevrolet Camaro", "Ford Mustang", "Dodge Viper", "Chevrolet Corvette"],
+                answer: 1,
+                legenda: "Ford Mustang",
+                wikiTitle: "Ford_Mustang",
+                buscaExtra: "Ford Mustang GT"
+            },
+            {
+                question: "5. Qual superesportivo japonês da Nissan ganhou o apelido de 'Godzilla' por dominar as pistas de corrida?",
+                options: ["Nissan 350Z", "Nissan Silvia", "Nissan GT-R", "Nissan 370Z"],
+                answer: 2,
+                legenda: "Nissan GT-R",
+                wikiTitle: "Nissan_GT-R",
+                buscaExtra: "Nissan GT-R R35"
+            },
+            {
+                question: "6. O lendário Toyota Supra A80 (MK4) ficou mundialmente famoso no cinema sendo pilotado por qual personagem em 'Velozes e Furiosos'?",
+                options: ["Dominic Toretto", "Brian O'Conner", "Roman Pearce", "Han Lue"],
+                answer: 1,
+                legenda: "Toyota Supra (A80)",
+                wikiTitle: "Toyota_Supra",
+                buscaExtra: "Toyota Supra A80"
+            },
+            {
+                question: "7. Qual marca francesa de hipercarros produz os modelos Veyron e Chiron, famosos por ultrapassarem os 400 km/h?",
+                options: ["Koenigsegg", "Bugatti", "Pagani", "McLaren"],
+                answer: 1,
+                legenda: "Bugatti Chiron",
+                wikiTitle: "Bugatti_Chiron",
+                buscaExtra: "Bugatti Chiron"
+            },
+            {
+                question: "8. Qual montadora britânica possui uma das equipes mais vitoriosas da Fórmula 1 e fabrica supercarros como o F1, P1 e 720S?",
+                options: ["Aston Martin", "Lotus", "McLaren", "Jaguar"],
+                answer: 2,
+                legenda: "McLaren 720S",
+                wikiTitle: "McLaren_720S",
+                buscaExtra: "McLaren 720S"
+            },
+            {
+                question: "9. Qual é a principal função do aerofólio (asa traseira) em um carro esportivo de alta velocidade?",
+                options: ["Aumentar o espaço no porta-malas", "Gerar pressão aerodinâmica (downforce) para manter os pneus grudados no asfalto", "Resfriar o radiador dianteiro", "Reduzir o consumo de combustível na cidade"],
+                answer: 1,
+                legenda: "Aerofólio traseiro esportivo (Downforce)",
+                wikiTitle: "Spoiler_(car)",
+                buscaExtra: "Car rear wing spoiler"
+            },
+            {
+                question: "10. Qual marca inglesa de carros esportivos de luxo é historicamente associada ao agente secreto James Bond (007)?",
+                options: ["Aston Martin", "Bentley", "Rolls-Royce", "Mini"],
+                answer: 0,
+                legenda: "Aston Martin DB5",
+                wikiTitle: "Aston_Martin_DB5",
+                buscaExtra: "Aston Martin DB5"
+            },
+            {
+                question: "11. Qual letra identifica a divisão de alta performance da BMW (como nos modelos M3 e M4)?",
+                options: ["Letra S", "Letra R", "Letra M (Motorsport)", "Letra G"],
+                answer: 2,
+                legenda: "BMW M4",
+                wikiTitle: "BMW_M4",
+                buscaExtra: "BMW M4"
+            },
+            {
+                question: "12. Qual é a sigla da divisão de veículos esportivos de alta performance da Mercedes-Benz?",
+                options: ["AMG", "RS", "Nismo", "GTI"],
+                answer: 0,
+                legenda: "Mercedes-AMG GT",
+                wikiTitle: "Mercedes-AMG_GT",
+                buscaExtra: "Mercedes-AMG GT"
+            },
+            {
+                question: "13. Qual superesportivo de motor central da Audi compartilha plataforma e motor V10 com o Lamborghini Huracán?",
+                options: ["Audi TT", "Audi R8", "Audi RS6", "Audi A5"],
+                answer: 1,
+                legenda: "Audi R8",
+                wikiTitle: "Audi_R8",
+                buscaExtra: "Audi R8 V10"
+            },
+            {
+                question: "14. Qual carro esportivo da Chevrolet ficou famoso nos cinemas interpretando o personagem 'Bumblebee' na franquia Transformers?",
+                options: ["Chevrolet Corvette", "Chevrolet Camaro", "Chevrolet Cruze", "Chevrolet Impala"],
+                answer: 1,
+                legenda: "Chevrolet Camaro",
+                wikiTitle: "Chevrolet_Camaro",
+                buscaExtra: "Chevrolet Camaro"
+            },
+            {
+                question: "15. Qual esportivo japonês da Mazda ficou lendário por utilizar um motor rotativo (Wankel) sem pistões convencionais?",
+                options: ["Mazda MX-5 Miata", "Mazda RX-7", "Mazda 3", "Mazda 6"],
+                answer: 1,
+                legenda: "Mazda RX-7",
+                wikiTitle: "Mazda_RX-7",
+                buscaExtra: "Mazda RX-7"
+            },
+            {
+                question: "16. Qual montadora sueca fabrica hipercarros recordistas de velocidade como o Agera RS e o Jesko?",
+                options: ["Volvo", "Saab", "Koenigsegg", "Polestar"],
+                answer: 2,
+                legenda: "Koenigsegg Jesko",
+                wikiTitle: "Koenigsegg_Jesko",
+                buscaExtra: "Koenigsegg Jesko"
+            },
+            {
+                question: "17. Qual superesportivo japonês da Honda (também vendido como Acura) teve seu acerto dinâmico refinado por Ayrton Senna?",
+                options: ["Honda Civic Type R", "Honda S2000", "Honda NSX", "Honda Prelude"],
+                answer: 2,
+                legenda: "Honda NSX",
+                wikiTitle: "Honda_NSX",
+                buscaExtra: "Honda NSX"
+            },
+            {
+                question: "18. O Dodge Charger R/T 1970 e o Dodge Challenger são ícones máximos de qual categoria automotiva norte-americana?",
+                options: ["Kei Cars", "Muscle Cars", "Hot Hatches", "Microcarros"],
+                answer: 1,
+                legenda: "Dodge Charger",
+                wikiTitle: "Dodge_Charger",
+                buscaExtra: "Dodge Charger 1970"
+            },
+            {
+                question: "19. Qual material compósito extremamente leve e resistente é amplamente usado nos chassis e carrocerias de supercarros modernos?",
+                options: ["Ferro fundido", "Fibra de carbono", "Aço galvanizado", "Chumbo"],
+                answer: 1,
+                legenda: "Fibra de Carbono",
+                wikiTitle: "Carbon_fiber",
+                buscaExtra: "Carbon fiber weave"
+            },
+            {
+                question: "20. Qual montadora italiana fundada por Horacio Pagani cria obras de arte sobre rodas como o Zonda e o Huayra?",
+                options: ["Pagani", "Maserati", "Lancia", "De Tomaso"],
+                answer: 0,
+                legenda: "Pagani Huayra",
+                wikiTitle: "Pagani_Huayra",
+                buscaExtra: "Pagani Huayra"
+            },
+            {
+                question: "21. Qual esportivo americano batizado com o nome de uma serpente venenosa ficou famoso por seu gigantesco motor V10 de 8.0 a 8.4 litros?",
+                options: ["Shelby Cobra", "Dodge Viper", "Chevrolet Stingray", "Ford Cobra"],
+                answer: 1,
+                legenda: "Dodge Viper",
+                wikiTitle: "Dodge_Viper",
+                buscaExtra: "Dodge Viper"
+            },
+            {
+                question: "22. Como funciona um turbocompressor (turbo) instalado no motor de um carro esportivo?",
+                options: ["Usa os gases do escapamento para girar uma turbina e comprimir mais ar para dentro do motor", "Resfria os discos de freio com água gelada", "Desliga metade dos cilindros em alta velocidade", "Carrega as baterias dos faróis"],
+                answer: 0,
+                legenda: "Turbocompressor",
+                wikiTitle: "Turbocharger",
+                buscaExtra: "Turbocharger"
+            },
+            {
+                question: "23. O supercarro 'LFA', famoso por emitir um dos roncos de motor V10 mais agudos e perfeitos da história, pertence a qual divisão de luxo da Toyota?",
+                options: ["Infiniti", "Acura", "Lexus", "Genesis"],
+                answer: 2,
+                legenda: "Lexus LFA",
+                wikiTitle: "Lexus_LFA",
+                buscaExtra: "Lexus LFA"
+            },
+            {
+                question: "24. Qual ícone japonês das corridas de Rally ficou imortalizado pela pintura azul 'World Rally Blue' combinada com rodas douradas?",
+                options: ["Subaru Impreza WRX STI", "Honda Civic Si", "Toyota Corolla", "Suzuki Swift"],
+                answer: 0,
+                legenda: "Subaru Impreza WRX STI",
+                wikiTitle: "Subaru_Impreza_WRX_STI",
+                buscaExtra: "Subaru Impreza WRX STI"
+            },
+            {
+                question: "25. Qual sedã esportivo turbinado da Mitsubishi foi o maior rival histórico do Subaru Impreza WRX STI nas etapas do Mundial de Rally?",
+                options: ["Mitsubishi Eclipse", "Mitsubishi Lancer Evolution", "Mitsubishi Galant", "Mitsubishi 3000GT"],
+                answer: 1,
+                legenda: "Mitsubishi Lancer Evolution",
+                wikiTitle: "Mitsubishi_Lancer_Evolution",
+                buscaExtra: "Mitsubishi Lancer Evolution"
+            },
+            {
+                question: "26. Por que os carros esportivos utilizam freios a disco perfurados ou ranhurados de grande diâmetro?",
+                options: ["Apenas por estética atrás das rodas", "Para dissipar o calor intenso rapidamente e evitar a perda de eficiência (fading)", "Para deixar o pedal de freio mais leve", "Para fazer barulho ao frear"],
+                answer: 1,
+                legenda: "Freio a disco de alta performance",
+                wikiTitle: "Disc_brake",
+                buscaExtra: "Disc brake caliper"
+            },
+            {
+                question: "27. Qual esportivo mais longevo da General Motors (Chevrolet) adotou motor central-traseiro pela primeira vez em sua oitava geração (C8)?",
+                options: ["Chevrolet Camaro", "Chevrolet Corvette", "Chevrolet Chevelle", "Chevrolet Monza"],
+                answer: 1,
+                legenda: "Chevrolet Corvette (C8)",
+                wikiTitle: "Chevrolet_Corvette_(C8)",
+                buscaExtra: "Chevrolet Corvette C8"
+            },
+            {
+                question: "28. Qual lendário carro de corrida da Ford foi projetado nos anos 1960 com o objetivo específico de derrotar a Ferrari nas 24 Horas de Le Mans?",
+                options: ["Ford Focus RS", "Ford GT40", "Ford Escort Cosworth", "Ford Thunderbird"],
+                answer: 1,
+                legenda: "Ford GT40",
+                wikiTitle: "Ford_GT40",
+                buscaExtra: "Ford GT40"
+            },
+            {
+                question: "29. Qual modelo da Volkswagen inaugurado nos anos 70 é considerado o pioneiro e referência mundial dos 'Hot Hatches'?",
+                options: ["Volkswagen Fusca", "Volkswagen Golf GTI", "Volkswagen Passat", "Volkswagen Up!"],
+                answer: 1,
+                legenda: "Volkswagen Golf GTI",
+                wikiTitle: "Volkswagen_Golf_GTI",
+                buscaExtra: "Volkswagen Golf GTI"
+            },
+            {
+                question: "30. Qual é a vantagem das aletas de troca de marcha atrás do volante (Paddle Shifts / câmbio borboleta) nos esportivos?",
+                options: ["Permitem trocar marchas em milissegundos sem tirar as mãos do volante", "Controlam o volume do som", "Limpam o para-brisa automaticamente", "Regulam a altura dos faróis"],
+                answer: 0,
+                legenda: "Câmbio com Paddle Shifts (Ferrari 458)",
+                wikiTitle: "Ferrari_458",
+                buscaExtra: "Paddle shifters steering wheel"
+            },
+            {
+                question: "31. Qual tradicional montadora italiana utiliza o símbolo do trevo de quatro folhas ('Quadrifoglio') em suas versões mais esportivas?",
+                options: ["Fiat", "Alfa Romeo", "Lancia", "Abarth"],
+                answer: 1,
+                legenda: "Alfa Romeo Giulia Quadrifoglio",
+                wikiTitle: "Alfa_Romeo_Giulia_(2015)",
+                buscaExtra: "Alfa Romeo Giulia Quadrifoglio"
+            },
+            {
+                question: "32. Como é conhecido o lendário circuito alemão de mais de 20 km apelidado de 'Inferno Verde', usado para testar supercarros?",
+                options: ["Monza", "Nürburgring Nordschleife", "Spa-Francorchamps", "Silverstone"],
+                answer: 1,
+                legenda: "Circuito de Nürburgring",
+                wikiTitle: "Nürburgring",
+                buscaExtra: "Nurburgring Nordschleife"
+            },
+            {
+                question: "33. Por que a maioria dos superesportivos modernos utiliza arquitetura de motor central-traseiro (entre os eixos, atrás dos bancos)?",
+                options: ["Para sobrar mais espaço no capô dianteiro", "Para centralizar as massas e garantir equilíbrio ideal nas curvas", "Para facilitar a troca de óleo", "Para reduzir o barulho dentro da cabine"],
+                answer: 1,
+                legenda: "Ferrari F8 Tributo (Motor central-traseiro)",
+                wikiTitle: "Ferrari_F8",
+                buscaExtra: "Ferrari F8 Tributo"
+            },
+            {
+                question: "34. Qual hipercarro 100% elétrico fabricado na Croácia quebrou dezenas de recordes de aceleração (0 a 100 km/h em menos de 1,9 segundo)?",
+                options: ["Rimac Nevera", "Porsche Taycan", "Tesla Model S", "Audi e-tron GT"],
+                answer: 0,
+                legenda: "Rimac Nevera",
+                wikiTitle: "Rimac_Nevera",
+                buscaExtra: "Rimac Nevera"
+            },
+            {
+                question: "35. Como se chama a técnica de pilotagem originada no Japão que consiste em fazer curvas deslizando a traseira do carro de forma controlada?",
+                options: ["Arrancada (Drag)", "Drift", "Slalom", "Endurance"],
+                answer: 1,
+                legenda: "Manobra de Drift",
+                wikiTitle: "Drifting_(motorsport)",
+                buscaExtra: "Drifting motorsport"
+            },
+            {
+                question: "36. Qual montadora italiana de carros esportivos de luxo tem um tridente inspirado na estátua de Netuno como emblema?",
+                options: ["Ferrari", "Maserati", "Lamborghini", "Bugatti"],
+                answer: 1,
+                legenda: "Maserati GranTurismo",
+                wikiTitle: "Maserati_GranTurismo",
+                buscaExtra: "Maserati GranTurismo"
+            },
+            {
+                question: "37. Qual marca britânica fundada por Colin Chapman ficou famosa pela filosofia 'Simplifique e adicione leveza', criando o Elise e o Exige?",
+                options: ["Lotus", "Jaguar", "Aston Martin", "Land Rover"],
+                answer: 0,
+                legenda: "Lotus Elise",
+                wikiTitle: "Lotus_Elise",
+                buscaExtra: "Lotus Elise"
+            },
+            {
+                question: "38. Qual é o principal benefício da tração integral (AWD / Quattro) em carros esportivos de alta potência?",
+                options: ["Distribuir a força para as 4 rodas, maximizando a aderência nas arrancadas e curvas", "Permitir dirigir sem pneus dianteiros", "Gastar menos pastilha de freio", "Aumentar a altura da suspensão"],
+                answer: 0,
+                legenda: "Audi Quattro (Tração integral esportiva)",
+                wikiTitle: "Audi_Quattro",
+                buscaExtra: "Audi Quattro"
+            },
+            {
+                question: "39. Qual clássico esportivo dos anos 60 nasceu da união entre um chassi leve inglês (AC Ace) e um potente motor V8 americano preparado por Carroll Shelby?",
+                options: ["Shelby Cobra 427", "Chevrolet Corvair", "Pontiac GTO", "Plymouth Superbird"],
+                answer: 0,
+                legenda: "AC Shelby Cobra 427",
+                wikiTitle: "AC_Cobra",
+                buscaExtra: "Shelby Cobra 427"
+            },
+            {
+                question: "40. Qual é a corrida de resistência (endurance) mais famosa do automobilismo mundial, disputada anualmente na França durante 24 horas seguidas?",
+                options: ["500 Milhas de Indianápolis", "24 Horas de Le Mans", "GP de Mônaco", "Rally Dakar"],
+                answer: 1,
+                legenda: "24 Horas de Le Mans",
+                wikiTitle: "24_Hours_of_Le_Mans",
+                buscaExtra: "24 Hours of Le Mans"
+            }
+        ];
+
+       
+        const imageUrlCache = {};
+
+        async function resolveQuestionImage(index) {
+            if (imageUrlCache[index]) {
+                return imageUrlCache[index];
+            }
+
+            const q = questions[index];
+            try {
+              
+                const directUrl = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(q.wikiTitle)}&prop=pageimages&format=json&pithumbsize=900&redirects=1&origin=*`;
+                const res = await fetch(directUrl);
+                const data = await res.json();
+                const pages = data?.query?.pages;
+                if (pages) {
+                    const firstPage = Object.values(pages)[0];
+                    if (firstPage?.thumbnail?.source) {
+                        imageUrlCache[index] = firstPage.thumbnail.source;
+                        return firstPage.thumbnail.source;
+                    }
+                }
+
+               
+                const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q.buscaExtra)}&gsrlimit=3&prop=pageimages&format=json&pithumbsize=900&origin=*`;
+                const searchRes = await fetch(searchUrl);
+                const searchData = await searchRes.json();
+                const searchPages = searchData?.query?.pages;
+                if (searchPages) {
+                    for (const page of Object.values(searchPages)) {
+                        if (page?.thumbnail?.source) {
+                            imageUrlCache[index] = page.thumbnail.source;
+                            return page.thumbnail.source;
+                        }
+                    }
+                }
+            } catch (err) {
+                console.warn("Falha ao consultar API de imagens:", err);
+            }
+
+            return null;
+        }
+
+        
+        function preloadUpcomingImages(startIndex) {
+            for (let i = startIndex; i < Math.min(startIndex + 3, questions.length); i++) {
+                resolveQuestionImage(i).then(url => {
+                    if (url) {
+                        const imgPreload = new Image();
+                        imgPreload.src = url;
+                    }
+                });
+            }
+        }
+
+        let currentQuestionIndex = 0;
+        let isQuestionSolved = false;
+        let totalMistakes = 0;
+
+       
+        const questionCounterEl = document.getElementById('question-counter');
+        const progressBarEl = document.getElementById('progress-bar');
+        const questionImageEl = document.getElementById('question-image');
+        const imageLoaderEl = document.getElementById('image-loader');
+        const imageTagEl = document.getElementById('image-tag');
+        const questionTextEl = document.getElementById('question-text');
+        const optionsContainerEl = document.getElementById('options-container');
+        const feedbackBoxEl = document.getElementById('feedback-box');
+        const feedbackTextEl = document.getElementById('feedback-text');
+        const nextBtnEl = document.getElementById('next-btn');
+        const quizContainerEl = document.getElementById('quiz-container');
+        const endScreenEl = document.getElementById('end-screen');
+        const totalMistakesEl = document.getElementById('total-mistakes');
+
+      
+        async function loadQuestion() {
+            isQuestionSolved = false;
+            const activeIndex = currentQuestionIndex;
+            const currentQ = questions[activeIndex];
+
+         
+            const qNumber = activeIndex + 1;
+            questionCounterEl.textContent = `Questão ${qNumber} de ${questions.length}`;
+            const progressPercent = (qNumber / questions.length) * 100;
+            progressBarEl.style.width = `${progressPercent}%`;
+
+           
+            imageTagEl.textContent = `Imagem • Questão ${qNumber} de ${questions.length}`;
+
+            
+            questionImageEl.classList.add('opacity-0');
+            imageLoaderEl.classList.remove('hidden');
+
+           
+            questionTextEl.textContent = currentQ.question;
+
+            
+            feedbackBoxEl.classList.add('hidden');
+            feedbackBoxEl.className = 'hidden mt-6 p-4 rounded-xl text-sm sm:text-base font-medium border transition-all';
+            
+            nextBtnEl.disabled = true;
+            nextBtnEl.className = 'w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-white bg-gray-300 cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-2';
+            
+            
+            if (activeIndex === questions.length - 1) {
+                nextBtnEl.querySelector('span').textContent = 'Finalizar Quiz';
+            } else {
+                nextBtnEl.querySelector('span').textContent = 'Próxima Questão';
+            }
+
+           
+            optionsContainerEl.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            currentQ.options.forEach((optionText, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn w-full text-left p-4 rounded-xl border-2 border-gray-200 hover:border-slate-400 hover:bg-slate-50 transition-all duration-150 flex items-center gap-3 font-medium text-gray-700 focus:outline-none';
+                button.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg bg-gray-100 text-gray-600 font-bold flex items-center justify-center shrink-0 border border-gray-200">
+                        ${letters[index]}
+                    </span>
+                    <span>${optionText}</span>
+                `;
+                button.onclick = () => checkAnswer(index, button);
+                optionsContainerEl.appendChild(button);
+            });
+
+            
+            const realPhotoUrl = await resolveQuestionImage(activeIndex);
+            if (currentQuestionIndex === activeIndex) {
+                if (realPhotoUrl) {
+                    questionImageEl.onload = () => {
+                        imageLoaderEl.classList.add('hidden');
+                        questionImageEl.classList.remove('opacity-0');
+                    };
+                    questionImageEl.src = realPhotoUrl;
+                } else {
+                    imageLoaderEl.classList.add('hidden');
+                    questionImageEl.classList.remove('opacity-0');
+                    questionImageEl.src = `https://placehold.co/800x450/0f172a/f8fafc?text=${encodeURIComponent(currentQ.legenda)}`;
+                }
+            }
+            preloadUpcomingImages(activeIndex + 1);
+        }
+
+        
+        function checkAnswer(selectedIndex, clickedButton) {
+            
+            if (isQuestionSolved) return;
+
+            const currentQ = questions[currentQuestionIndex];
+            const allButtons = optionsContainerEl.querySelectorAll('.option-btn');
+
+            if (selectedIndex === currentQ.answer) {
+              
+                isQuestionSolved = true;
+
+                
+                imageTagEl.textContent = ` ${currentQ.legenda}`;
+
+                
+                clickedButton.className = 'option-btn w-full text-left p-4 rounded-xl border-2 border-green-500 bg-green-50 text-green-900 font-semibold flex items-center gap-3';
+                clickedButton.querySelector('span:first-child').className = 'w-8 h-8 rounded-lg bg-green-500 text-white font-bold flex items-center justify-center shrink-0';
+
+              
+                allButtons.forEach(btn => {
+                    btn.disabled = true;
+                    if (btn !== clickedButton) {
+                        btn.classList.add('opacity-60', 'cursor-not-allowed');
+                    }
+                });
+
+               
+                feedbackBoxEl.classList.remove('hidden');
+                feedbackBoxEl.classList.add('bg-green-50', 'border-green-300', 'text-green-800');
+                feedbackTextEl.innerHTML = ' <strong>Resposta correta!</strong> Você já pode avançar para a próxima questão.';
+
+               
+                nextBtnEl.disabled = false;
+                nextBtnEl.className = 'w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-white bg-green-600 hover:bg-green-700 shadow-md cursor-pointer transition-all duration-200 flex items-center justify-center gap-2';
+
+            } else {
+               
+                totalMistakes++;
+
+                
+                clickedButton.className = 'option-btn w-full text-left p-4 rounded-xl border-2 border-red-400 bg-red-50 text-red-900 font-medium flex items-center gap-3 shake opacity-75 cursor-not-allowed';
+                clickedButton.querySelector('span:first-child').className = 'w-8 h-8 rounded-lg bg-red-500 text-white font-bold flex items-center justify-center shrink-0';
+                clickedButton.disabled = true;
+
+               
+                feedbackBoxEl.classList.remove('hidden');
+                feedbackBoxEl.classList.remove('bg-green-50', 'border-green-300', 'text-green-800');
+                feedbackBoxEl.classList.add('bg-red-50', 'border-red-300', 'text-red-800');
+                feedbackTextEl.innerHTML = ' <strong>Ops, resposta incorreta!</strong> Você precisa acertar esta questão para avançar. Tente outra alternativa.';
+            }
+        }
+
+      
+        function nextQuestion() {
+            if (!isQuestionSolved) return;
+
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showEndScreen();
+            }
+        }
+
+        
+        function showEndScreen() {
+            quizContainerEl.classList.add('hidden');
+            endScreenEl.classList.remove('hidden');
+            totalMistakesEl.textContent = totalMistakes === 1 ? '1 erro' : `${totalMistakes} erros`;
+        }
+
+       
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            totalMistakes = 0;
+            endScreenEl.classList.add('hidden');
+            quizContainerEl.classList.remove('hidden');
+            loadQuestion();
+        }
+
+       
+        window.onload = loadQuestion;
+    </script>
+</body>
+</html>

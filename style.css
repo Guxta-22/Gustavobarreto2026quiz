@@ -1,0 +1,122 @@
+
+margin: 0;
+padding: 0;
+}
+
+/* Animação suave para feedback de erro */
+@keyframes shake {
+0%, 100% {
+transform: translateX(0);
+}
+25% {
+transform: translateX(-6px);
+}
+75% {
+transform: translateX(6px);
+}
+}
+
+.shake {
+animation: shake 0.3s ease-in-out;
+}
+
+/* Transições suaves para botões e imagens */
+.option-btn {
+transition: all 0.15s ease-in-out;
+}
+
+#question-image {
+transition: opacity 0.3s ease-in-out;
+}
+
+#progress-bar {
+transition: width 0.3s ease-in-out;
+}
+/* Garante que margens e preenchimentos não quebrem a largura da tela */
+* {
+    box-sizing: border-box;
+}
+
+/* Imagens e contêiner principal fluidos */
+.quiz-container,
+.container {
+    width: 95%;
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Ajustes para Tablets (telas até 768px) */
+@media (max-width: 768px) {
+    .quiz-container,
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2, #question-text {
+        font-size: 1.2rem;
+    }
+
+    .image-container img,
+    #question-image {
+        max-height: 260px;
+        object-fit: cover;
+    }
+}
+
+/* Ajustes para Celulares (telas até 480px) */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .quiz-container,
+    .container {
+        width: 100%;
+        padding: 15px;
+        margin: 10px auto;
+        border-radius: 8px;
+    }
+
+    h1 {
+        font-size: 1.3rem;
+    }
+
+    h2, #question-text {
+        font-size: 1.05rem;
+    }
+
+    .image-container img,
+    #question-image {
+        max-height: 200px;
+    }
+
+    /* Botões de alternativa mais confortáveis para toque */
+    .option-btn,
+    .options button {
+        width: 100%;
+        padding: 12px 14px;
+        font-size: 0.95rem;
+        margin-bottom: 8px;
+    }
+
+    #next-btn {
+        width: 100%;
+        padding: 14px;
+        font-size: 1rem;
+    }
+
+    footer {
+        font-size: 0.8rem;
+        padding: 12px 8px;
+    }
+}
